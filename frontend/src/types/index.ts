@@ -12,10 +12,18 @@
 
 export interface RatesResponse {
   // TODO: mirror your backend RatesResponse
+  base: string;
+  updatedAt: string;
+  rates: Record<string, number>;
 }
 
 export interface ConversionResult {
   // TODO: mirror your backend ConversionResult
+  from: string;
+  to: string;
+  amount: number;
+  convertedAmount: number;
+  rate: number;
 }
 
 // Supported base currencies for the selector dropdown

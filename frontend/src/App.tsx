@@ -20,7 +20,8 @@ export default function App() {
   const [base, setBase] = useState<SupportedBase>('USD');
 
   // TODO: replace this with useRates(base) and handle all states
-  const ratesState = { status: 'idle' as const };
+  // const ratesState = { status: 'idle' as const };
+  const ratesState = useRates(base);
 
   return (
     <div className="app">
@@ -34,7 +35,17 @@ export default function App() {
           <h2>Live Rates</h2>
           {/* TODO: render based on ratesState.status */}
           {ratesState.status === 'idle' && (
-            <p className="hint">Select a base currency above to load rates.</p>
+            <p>Select a base currency above to load rates.</p>
+          )}
+
+          {ratesState.status === 'loading' && <p>Loading rates...</p>}
+
+          {ratesState.status === 'error' && (
+            <p style={{ color: 'red' }}>{ratesState.message}</p>
+          )}
+
+          {ratesState.status === 'success' && (
+            <RatesTable data={ratesState.data} />
           )}
         </section>
 

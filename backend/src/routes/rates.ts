@@ -1,5 +1,7 @@
 import { Router, Request, Response } from "express";
 import { fetchRates } from "../services/ratesService";
+import { uptime } from "process";
+import { RatesResponse } from "../types";
 
 const router = Router();
 
@@ -20,8 +22,31 @@ const router = Router();
  *  { base: 'USD', updatedAt: '...', rates: { EUR: 0.92, INR: 83.12, ... } }
  */
 router.get("/", async (req: Request, res: Response) => {
-  // TODO
-  res.status(501).json({ error: "Not implemented" });
+  try {
+    const base = (req.query.base as string)?.toUpperCase() || "USD"
+    const data = await fetchRates(base);
+
+    if(data.result !== "success"){
+      return res.status(502).json({
+        error: "Failed to get rates"
+      })
+    }
+    return res.status(200).json({
+      base: data.base_code,
+      updatedAt: data.time_last_update_utc,
+      rates: data.rates,
+    })
+  } catch (error){
+    console.error("getting error", error);
+    return res.status(500).json({
+      error: "Internal server error",
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unknown error occurred",
+    });
+  }
+  // res.status(501).json({ error: "Not implemented" });
 });
 
 // ─────────────────────────────────────────────

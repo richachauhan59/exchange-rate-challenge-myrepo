@@ -14,7 +14,14 @@ const BASE = '/api/rates';
 
 export async function getRates(base: string): Promise<RatesResponse> {
   // TODO: GET /api/rates?base={base}
-  throw new Error('Not implemented');
+  const res = await fetch(`/api/rates?base=${base}`);
+
+  if (!res.ok) {
+    throw new Error('Failed to fetch rates');
+  }
+
+  return res.json();
+  // throw new Error('Not implemented');
 }
 
 export async function convertCurrency(

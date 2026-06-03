@@ -19,6 +19,9 @@ export interface ExternalRatesResponse {
  */
 export interface RatesResponse {
   // TODO
+  base: string;
+  updatedAt: string;
+  rates: Record<string, number>;
 }
 
 /**
@@ -26,6 +29,11 @@ export interface RatesResponse {
  */
 export interface ConversionResult {
   // TODO
+  from: string;
+  to: string;
+  amount: number;
+  convertedAmount: number;
+  rate: number;
 }
 
 /**
